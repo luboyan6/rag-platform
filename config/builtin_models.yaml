@@ -1,33 +1,33 @@
 builtin_models:
 
   # ============================================================
-  # LLM
+  # LLM   http://192.168.1.201:18000/v1
   # ============================================================
 
-  - id: builtin-qwen38-chat
-    name: qwen3.8-27b
+  - id: builtin-deepseek41-chat
+    name: DeepSeek-V4.1-Flash-Channel-INT4-w4a8
     type: KnowledgeQA
     source: remote
-    description: 千问默认对话模型
-    is_default: false
+    description: 深度求索默认对话模型
+    is_default: true
     parameters:
-      base_url: http://112.250.106.137:10000/v1
-      api_key: ${GPUSTACK_API_KEY}
-      provider: gpustack
+      base_url: http://192.168.1.201:18000/v1
+      api_key: ${DEEPSEEK_API_KEY}
+      provider: generic
       context_window: 131072
       supports_vision: true
 
   # 专用视觉模型
-  - id: builtin-qwen38-vlm
-    name: qwen3.8-27b
+  - id: builtin-deepseek41-vlm
+    name: DeepSeek-V4.1-Flash-Channel-INT4-w4a8
     type: VLLM
     source: remote
-    description: 千问视觉语言模型
+    description: 深度求索语言模型
     is_default: false
     parameters:
-      base_url: http://112.250.106.137:10000/v1
-      api_key: ${GPUSTACK_API_KEY}
-      provider: gpustack
+      base_url: http://192.168.1.201:18000/v1
+      api_key: ${DEEPSEEK_API_KEY}
+      provider: generic
       context_window: 131072
       supports_vision: true
 
@@ -60,7 +60,6 @@ builtin_models:
         dimension: 4096
         truncate_prompt_tokens: 8192
 
-
   # ============================================================
   # Multimodal Reranker
   # ============================================================
@@ -79,30 +78,30 @@ builtin_models:
   # Text Embedding
   # ============================================================
 
-  - id: builtin-qwen3-embeddings
-    name: qwen3-embedding-8b
-    type: Embedding
-    source: remote
-    parameters:
-      base_url: http://112.250.106.137:10000/v1
-      api_key: ${GPUSTACK_API_KEY}
-      provider: gpustack
-      embedding_parameters:
-        dimension: 4096
-        truncate_prompt_tokens: 8192
+  # - id: builtin-qwen3-embeddings
+  #   name: qwen3-embedding-8b
+  #   type: Embedding
+  #   source: remote
+  #   parameters:
+  #     base_url: http://112.250.106.137:10000/v1
+  #     api_key: ${GPUSTACK_API_KEY}
+  #     provider: gpustack
+  #     embedding_parameters:
+  #       dimension: 4096
+  #       truncate_prompt_tokens: 8192
 
   # ============================================================
   # Text Reranker
   # ============================================================
 
-  - id: builtin-qwen3-reranker-local
-    name: qwen3-reranker-8b
-    type: Rerank
-    source: remote
-    parameters:
-      base_url: http://112.250.106.137:10000/v1
-      api_key: ${GPUSTACK_API_KEY}
-      provider: gpustack
+  # - id: builtin-qwen3-reranker-local
+  #   name: qwen3-reranker-8b
+  #   type: Rerank
+  #   source: remote
+  #   parameters:
+  #     base_url: http://112.250.106.137:10000/v1
+  #     api_key: ${GPUSTACK_API_KEY}
+  #     provider: gpustack
 
   - id: builtin-rerank
     name: rerank
