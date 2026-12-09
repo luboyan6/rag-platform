@@ -14,7 +14,7 @@ builtin_models:
       base_url: http://192.168.1.201:18000/v1
       api_key: ${DEEPSEEK_API_KEY}
       provider: generic
-      context_window: 131072
+      context_window: 262144
       supports_vision: true
 
   # 专用视觉模型
@@ -28,7 +28,7 @@ builtin_models:
       base_url: http://192.168.1.201:18000/v1
       api_key: ${DEEPSEEK_API_KEY}
       provider: generic
-      context_window: 131072
+      context_window: 262144
       supports_vision: true
 
 
