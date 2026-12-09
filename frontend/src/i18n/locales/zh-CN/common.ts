@@ -601,8 +601,8 @@ export default {
     reopen: '新手引导',
     steps: {
       assistant: {
-        title: '认识 WeKnora 助手',
-        desc: '可以问 WeKnora 的版本、功能和配置，也可以结合当前页面，以你的身份创建智能体、设置定时任务或整理知识。'
+        title: '认识 小易 助手',
+        desc: '可以问 小易 的版本、功能和配置，也可以结合当前页面，以你的身份创建智能体、设置定时任务或整理知识。'
       },
       done: {
         title: '一切就绪',
