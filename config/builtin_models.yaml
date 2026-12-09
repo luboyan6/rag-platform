@@ -5,7 +5,7 @@ builtin_models:
   # ============================================================
 
   - id: builtin-deepseek41-chat
-    name: DeepSeek-V4.1-Flash-Channel-INT4-w4a8
+    name: DeepSeek-V4.1-Flash
     type: KnowledgeQA
     source: remote
     description: 深度求索默认对话模型
@@ -16,10 +16,12 @@ builtin_models:
       provider: generic
       context_window: 262144
       supports_vision: true
+      extra_config:
+        remote_model_name: DeepSeek-V4.1-Flash-Channel-INT4-w4a8
 
   # 专用视觉模型
   - id: builtin-deepseek41-vlm
-    name: DeepSeek-V4.1-Flash-Channel-INT4-w4a8
+    name: DeepSeek-V4.1-Flash
     type: VLLM
     source: remote
     description: 深度求索语言模型
@@ -30,6 +32,8 @@ builtin_models:
       provider: generic
       context_window: 262144
       supports_vision: true
+      extra_config:
+        remote_model_name: DeepSeek-V4.1-Flash-Channel-INT4-w4a8
 
 
   - id: builtin-glm52-chat
