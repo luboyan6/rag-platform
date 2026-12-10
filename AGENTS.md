@@ -1,3 +1,7 @@
+# 项目约定
+
+- 禁止提交 env 环境文件。
+
 <!-- TRELLIS:START -->
 # mini-trellis
 

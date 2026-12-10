@@ -14,7 +14,7 @@ builtin_models:
       base_url: http://192.168.1.201:18000/v1
       api_key: ${DEEPSEEK_API_KEY}
       provider: generic
-      context_window: 262144
+      context_window: 524288
       supports_vision: true
       extra_config:
         remote_model_name: DeepSeek-V4.1-Flash-Channel-INT4-w4a8
@@ -30,23 +30,22 @@ builtin_models:
       base_url: http://192.168.1.201:18000/v1
       api_key: ${DEEPSEEK_API_KEY}
       provider: generic
-      context_window: 262144
+      context_window: 524288
       supports_vision: true
       extra_config:
         remote_model_name: DeepSeek-V4.1-Flash-Channel-INT4-w4a8
 
-
-  - id: builtin-glm52-chat
-    name: glm-5.3-flash
-    type: KnowledgeQA
-    source: remote
-    description: 智谱默认对话模型
-    is_default: false
-    parameters:
-      base_url: https://open.bigmodel.cn/api/paas/v4
-      api_key: ${GLM_API_KEY}
-      provider: zhipu
-      context_window: 262144
+  # - id: builtin-glm52-chat
+  #   name: glm-5.3-flash
+  #   type: KnowledgeQA
+  #   source: remote
+  #   description: 智谱默认对话模型
+  #   is_default: false
+  #   parameters:
+  #     base_url: https://open.bigmodel.cn/api/paas/v4
+  #     api_key: ${GLM_API_KEY}
+  #     provider: zhipu
+  #     context_window: 262144
 
   # ============================================================
   # Multimodal Embedding
@@ -76,7 +75,6 @@ builtin_models:
       base_url: http://112.250.106.137:10000/v1
       api_key: ${GPUSTACK_API_KEY}
       provider: gpustack
-
 
   # ============================================================
   # Text Embedding

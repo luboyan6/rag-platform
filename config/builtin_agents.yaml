@@ -28,6 +28,7 @@ builtin_agents:
       context_template_id: "default_context"
       temperature: 0.7
       max_completion_tokens: 0
+      image_upload_enabled: true
       web_search_enabled: true
       web_search_max_results: 5
       multi_turn_enabled: true
@@ -80,6 +81,7 @@ builtin_agents:
         - "list_documents"
         - "query_knowledge_graph"
         - "ask_user"
+      image_upload_enabled: true
       web_search_enabled: true
       web_search_max_results: 5
       reflection_enabled: false
@@ -124,12 +126,18 @@ builtin_agents:
       supported_file_types:
         - "csv"
         - "xlsx"
+        - "jpg"
+        - "jpeg"
+        - "png"
+        - "gif"
+        - "webp"
       allowed_tools:
         - "data_schema"
         - "data_analysis"
         - "ask_user"
-      web_search_enabled: false
-      web_search_max_results: 0
+      image_upload_enabled: true
+      web_search_enabled: true
+      web_search_max_results: 5
       reflection_enabled: true
       multi_turn_enabled: true
       embedding_top_k: 5
@@ -171,8 +179,9 @@ builtin_agents:
         - "wiki_read_page"
         - "read_document"
         - "wiki_flag_issue"
-      web_search_enabled: false
-      web_search_max_results: 0
+      image_upload_enabled: true
+      web_search_enabled: true
+      web_search_max_results: 5
       reflection_enabled: false
       multi_turn_enabled: true
       embedding_top_k: 10
