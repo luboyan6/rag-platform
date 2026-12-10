@@ -4,7 +4,7 @@ builtin_models:
   # LLM   http://192.168.1.201:18000/v1
   # ============================================================
 
-  - id: builtin-deepseek41-chat
+  - id: builtin-deepseek41-chat-201
     name: DeepSeek-V4.1-Flash
     type: KnowledgeQA
     source: remote
@@ -20,7 +20,7 @@ builtin_models:
         remote_model_name: DeepSeek-V4.1-Flash-Channel-INT4-w4a8
 
   # 专用视觉模型
-  - id: builtin-deepseek41-vlm
+  - id: builtin-deepseek41-vlm-201
     name: DeepSeek-V4.1-Flash
     type: VLLM
     source: remote
@@ -29,6 +29,21 @@ builtin_models:
     parameters:
       base_url: http://192.168.1.201:18000/v1
       api_key: ${DEEPSEEK_API_KEY}
+      provider: generic
+      context_window: 524288
+      supports_vision: true
+      extra_config:
+        remote_model_name: DeepSeek-V4.1-Flash-Channel-INT4-w4a8
+
+  - id: builtin-deepseek41-chat-204
+    name: DeepSeek-V4.1-Flash-1017
+    type: KnowledgeQA
+    source: remote
+    description: 深度求索默认对话模型
+    is_default: true
+    parameters:
+      base_url: http://192.168.1.204:30000/v1
+      api_key: ${DEEPSEEK_API_KEY_204}
       provider: generic
       context_window: 524288
       supports_vision: true
@@ -105,14 +120,14 @@ builtin_models:
   #     api_key: ${GPUSTACK_API_KEY}
   #     provider: gpustack
 
-  - id: builtin-rerank
-    name: rerank
-    type: Rerank
-    source: remote
-    parameters:
-      base_url: https://open.bigmodel.cn/api/paas/v4/rerank
-      api_key: ${GLM_API_KEY}
-      provider: zhipu
+  # - id: builtin-rerank
+  #   name: rerank
+  #   type: Rerank
+  #   source: remote
+  #   parameters:
+  #     base_url: https://open.bigmodel.cn/api/paas/v4/rerank
+  #     api_key: ${GLM_API_KEY}
+  #     provider: zhipu
 
 
   
