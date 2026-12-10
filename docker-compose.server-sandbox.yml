@@ -1,0 +1,17 @@
+# Opt-in for the 202 server: granting this socket controls its Docker daemon.
+# Use together with docker-compose.server.yml, never on its own.
+services:
+  rag-app:
+    environment:
+      WEKNORA_SANDBOX_DOCKER_ENABLED: "true"
+      DOCKER_HOST: unix:///var/run/docker.sock
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      # Existing workspace snapshots identify the daemon by this stored path.
+      # Both mounts address the same 202 daemon; keep that identity intact.
+      - /var/run/docker.sock:/root/workspace/rag-platform/.remote-sandbox/docker.sock
+    entrypoint:
+      - /bin/bash
+      - -ec
+      - 'chmod o+r /etc/resolv.conf /etc/hosts /etc/hostname; chmod o+x /root /root/workspace /root/workspace/rag-platform /root/workspace/rag-platform/.remote-sandbox; exec ./scripts/docker-entrypoint.sh "$$@"'
+      - --

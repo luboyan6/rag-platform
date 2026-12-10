@@ -429,7 +429,7 @@ services:
       - full
 
   langfuse-clickhouse:
-    image: clickhouse/clickhouse-server:24.8
+    image: clickhouse/clickhouse-server:26.8.60.11
     container_name: WeKnora-langfuse-clickhouse-dev
     restart: unless-stopped
     user: "101:101"
@@ -478,9 +478,15 @@ services:
       - full
 
   langfuse-worker:
-    image: langfuse/langfuse-worker:3
+    image: langfuse/langfuse-worker:4.95.0
     container_name: WeKnora-langfuse-worker-dev
     restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3030/api/health?failIfEventPropagationStuck=true').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
     depends_on: &langfuse-dev-depends-on
       langfuse-db-init:
         condition: service_completed_successfully
@@ -518,6 +524,12 @@ services:
       NEXTAUTH_SECRET: ${LANGFUSE_NEXTAUTH_SECRET:-weknora-langfuse-dev-nextauth-secret-change-me}
       TELEMETRY_ENABLED: ${LANGFUSE_TELEMETRY_ENABLED:-false}
       LANGFUSE_ENABLE_EXPERIMENTAL_FEATURES: "false"
+      HOSTNAME: "0.0.0.0"
+      # v3 → v4 过渡：保留旧读写路径；确认双写正常后再单独启用历史回填。
+      LANGFUSE_MIGRATION_V4_WRITE_MODE: dual
+      LANGFUSE_MIGRATION_V4_NATIVE_OTEL_BEHAVIOUR: dual_write
+      LANGFUSE_BACKGROUND_MIGRATION_V4_ENABLE_HISTORIC_BACKFILL: "false"
+      LANGFUSE_MIGRATION_V4_ALLOW_PREVIEW_OPT_IN: "false"
       CLICKHOUSE_URL: http://langfuse-clickhouse:8123
       CLICKHOUSE_MIGRATION_URL: clickhouse://langfuse-clickhouse:9000
       CLICKHOUSE_USER: ${LANGFUSE_CLICKHOUSE_USER:-clickhouse}
@@ -544,7 +556,7 @@ services:
       - full
 
   langfuse-web:
-    image: langfuse/langfuse:3
+    image: langfuse/langfuse:4.95.0
     container_name: WeKnora-langfuse-web-dev
     restart: unless-stopped
     depends_on: *langfuse-dev-depends-on

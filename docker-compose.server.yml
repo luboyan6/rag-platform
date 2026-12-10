@@ -1,0 +1,55 @@
+# Frontend/backend only; reuse infrastructure already running on the server.
+# See .trellis/research/container-deployment-202.md before starting.
+services:
+  rag-frontend:
+    image: weknora-local/ui:${RELEASE_TAG:?set RELEASE_TAG}
+    restart: unless-stopped
+    ports:
+      - "${FRONTEND_BIND:-0.0.0.0}:${FRONTEND_PORT:-18080}:80"
+    environment:
+      APP_HOST: rag-app
+      APP_PORT: "8080"
+      APP_SCHEME: http
+      DEFAULT_LOCALE: zh-CN
+      MAX_FILE_SIZE_MB: ${MAX_FILE_SIZE_MB:-50}
+      MAX_SKILL_BUNDLE_SIZE_MB: ${MAX_SKILL_BUNDLE_SIZE_MB:-256}
+    depends_on:
+      rag-app:
+        condition: service_healthy
+    networks:
+      - app-network
+
+  rag-app:
+    image: weknora-local/app:${RELEASE_TAG:?set RELEASE_TAG}
+    restart: unless-stopped
+    # This server's Docker data-root ACL makes generated DNS/hosts files
+    # root-only. Restore normal readability before dropping to appuser.
+    entrypoint:
+      - /bin/bash
+      - -ec
+      - 'chmod o+r /etc/resolv.conf /etc/hosts /etc/hostname; exec ./scripts/docker-entrypoint.sh "$$@"'
+      - --
+    command: ["./WeKnora"]
+    env_file:
+      - .env.server
+    environment:
+      GIN_MODE: release
+      AUTO_MIGRATE: ${AUTO_MIGRATE:-false}
+      LOCAL_STORAGE_BASE_DIR: /data/files
+    volumes:
+      - "${FILES_DIR:?set absolute FILES_DIR}:/data/files"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 8
+      start_period: 60s
+    networks:
+      - app-network
+      - existing-infrastructure
+
+networks:
+  app-network:
+  existing-infrastructure:
+    external: true
+    name: ${INFRA_NETWORK:-rag-platform_WeKnora-network-dev}
