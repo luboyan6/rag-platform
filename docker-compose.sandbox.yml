@@ -1,0 +1,22 @@
+services:
+  sandbox:
+    image: ${WEKNORA_SANDBOX_IMAGE:-wechatopenai/weknora-sandbox:latest}
+    working_dir: /workspace
+    network_mode: none
+    cap_drop: [ALL]
+    # WeKnora also grants this capability to write into image-owned directories.
+    cap_add: [DAC_OVERRIDE]
+    security_opt: [no-new-privileges:true]
+    cpus: 2.0
+    mem_limit: 2g
+    pids_limit: 512
+    command:
+      - bash
+      - -euc
+      - |
+        python3 --version
+        node --version
+        git --version
+        jq --version
+        timeout 5 bash -c 'printf sandbox-ready > .weknora-probe && cat .weknora-probe'
+        printf '\n'

@@ -36,6 +36,33 @@ app 运行在容器里时，要挂载实际 Docker socket，或改连远端 daem
 
 优先使用标准镜像。自定义镜像需满足适配器的 root、Bash、GNU `find -printf`、coreutils `timeout` 和可写工作区要求；会话文件检查点与回退还依赖 Git。HTTP 请求取消本身不会终止容器进程，适配器通过容器内 `timeout` 执行命令超时控制。
 
+### 本地开发连接远程 Docker
+
+当本地 WeKnora 与已有 Docker 服务分开部署时，可通过 SSH 转发远程 daemon 的 Unix socket。沙箱与数据库等服务可以同机部署，各自使用独立镜像和容器。共享主机上建议将沙箱配置的容器网络改为 `none`，按业务需要另行评估出网。
+
+把 [docker-compose.sandbox.yml](../../docker-compose.sandbox.yml) 放到服务器，在文件所在目录执行：
+
+```bash
+docker compose -f docker-compose.sandbox.yml pull sandbox
+docker compose -f docker-compose.sandbox.yml run --rm --no-deps --pull never sandbox
+```
+
+默认镜像为 `wechatopenai/weknora-sandbox:latest`，Docker 会使用服务器已有的镜像加速配置。若已将同一镜像同步到阿里云 ACR，可把其完整镜像地址设为 `WEKNORA_SANDBOX_IMAGE`，私有仓库需先登录。看到 `sandbox-ready` 即表示容器可以执行命令并写入工作区。验证容器退出后自动清理，WeKnora 会按会话创建实际使用的容器。
+
+在运行本地后端的 Linux 或 WSL 中，用已验证主机密钥且有服务器 Docker 权限的 SSH 账号建立隧道：
+
+```bash
+install -d -m 700 "$HOME/.cache/weknora-sandbox"
+ssh -NT -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 \
+  -o ServerAliveCountMax=3 -o StreamLocalBindUnlink=yes \
+  -L "$HOME/.cache/weknora-sandbox/docker.sock:/var/run/docker.sock" \
+  user@server
+```
+
+保持 SSH 进程运行。在另一终端用 `curl --unix-socket "$HOME/.cache/weknora-sandbox/docker.sock" http://localhost/_ping` 验证，预期返回 `OK`。SSH 转发的 socket 可控制服务器 Docker，应保存在仅后端运行用户可访问的目录。接着在本地开发配置 `.env.local` 中设置 `WEKNORA_SANDBOX_DOCKER_ENABLED=true` 并重启后端。如果系统设置已保存为关闭，需由系统管理员打开「网络安全」中的 Docker 沙箱开关，数据库设置优先于环境变量。
+
+在目标空间的「沙箱后端」新增 Docker 配置。镜像填服务器已拉取的完整镜像名，地址填 `unix://` 加本地 socket 的绝对路径，例如 `unix:///home/alice/.cache/weknora-sandbox/docker.sock`。证书路径留空，私网端点开关保持关闭。运行「完整验证」，通过后保存，再在需要沙箱的智能体中选择该配置。
+
 空闲清扫由 Create/Connect 触发并在后台运行，按容器创建时记录的 TTL 判断；不是 daemon 自带的定时器。当前没有硬寿命上限，能执行命令的脚本可以持续更新活跃标记，部署方需单独监控长期存活容器。
 
 ### 技能快照与磁盘
